@@ -1,0 +1,43 @@
+# 运行时数据（聊天记录、长期记忆、摘要）
+data/
+.local/
+
+# 本地配置与密钥
+config.toml
+.env
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+build/
+dist/
+
+# 模型与素材（体积大、版权归原作者，不进 git）
+assets/
+models/
+refs/
+*.wav
+*.ckpt
+*.pth
+*.gguf
+
+# 音频缓存
+music/.cache/
+music/*.mp3
+music/*.flac
+music/*.ogg
+music/*.m4a
+music/*.aac
+
+# 表情预览输出
+tests/test_emo/
+
+# 编辑器
+.vscode/
+.idea/
+
+# 日志
+*.log

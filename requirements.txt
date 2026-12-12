@@ -1,0 +1,13 @@
+# 核心链路只依赖标准库（Python 3.11+）。
+# GUI 已用 Python 3.12 + .venv 验证，锁定下列版本。
+
+PyQt6>=6.12
+live2d-py==1.0.0
+numpy>=2
+PyOpenGL>=3.1
+pillow>=10
+lunardate>=0.2
+
+# 语音输入（录音；转写用 GPT-SoVITS 运行时里的 faster-whisper）
+sounddevice>=0.5
+# faster-whisper>=1.0   # 不装在这个环境，调用 GPT-SoVITS 的 runtime

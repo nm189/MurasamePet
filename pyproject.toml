@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "murasame-pet"
+version = "0.1.0"
+description = "丛雨桌宠：文本核心框架（DeepSeek + 记忆 + 睡觉整理）"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.optional-dependencies]
+gui = ["PyQt6>=6.12", "live2d-py==1.0.0", "numpy>=2", "PyOpenGL>=3.1", "pillow>=10", "lunardate>=0.2"]
+voice = ["faster-whisper>=1.0", "sounddevice>=0.5", "numpy>=2"]
+dev = ["ruff>=0.6"]
+
+[project.scripts]
+murasame = "murasame.__main__:main"
+
+[tool.setuptools.packages.find]
+include = ["murasame*"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"

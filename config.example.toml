@@ -1,0 +1,81 @@
+# 复制为 config.toml 后修改。config.toml 不进 git。
+
+[app]
+name = "丛雨"
+persona = "prompts/persona.txt"
+
+[llm]
+provider = "deepseek"
+model = "deepseek-chat"
+base_url = "https://api.deepseek.com"
+api_key_env = "DEEPSEEK_API_KEY"
+temperature = 0.8
+max_tokens = 400
+timeout = 60.0
+
+[memory]
+# 相对路径按 config.toml 所在目录解析
+data_dir = "data"
+hot_days = 7
+archive_days = 90
+# 开启后聊天记录用 Windows DPAPI 加密；换机器/重装系统会解不开，重要内容请先导出
+encrypt = false
+# 增量整理：每多少轮、空闲多少分钟后自动跑；只调用 DeepSeek，不占显存
+consolidate_every_turns = 8
+consolidate_idle_minutes = 3
+consolidate_on_start = true
+consolidate_on_exit = true
+consolidate_max_days = 3
+
+[proactive]
+# 主动搭话意向度：1 冷淡 / 2 克制 / 3 正常 / 4 黏人 / 5 很黏
+# 空闲与冷却都由意向度决定，带随机区间，不再单独配置冷却
+enabled = true
+eagerness = 3
+
+[desktop]
+# 把当前前台窗口的进程名/标题作为上下文告诉丛雨（只读；标题会截断）
+# 介意隐私就改成 false
+enabled = true
+max_title = 80
+
+[music]
+# 歌曲目录：wav / mp3 / flac / ogg，可选同名 .lrc
+directory = "music"
+
+[tts]
+# 需要先启动 GPT-SoVITS（v4 配置），默认端口 9880
+enabled = false
+base_url = "http://127.0.0.1:9880"
+manifest = "refs/manifest.json"
+timeout = 90.0
+play = true
+# v4 采样步数：32 质量最好但慢，16 是速度/质量折中，8 更快但可能有瑕疵
+sample_steps = 16
+# 启动时先合成一句丢弃，避免第一次说话卡 60 秒
+warmup = true
+# 口型相对声音的延迟补偿（毫秒）；觉得嘴型超前就调大
+mouth_delay_ms = 90
+# 每句单独合成时的切分方式；cut5 会把长句拆成小句并行合成，实测更快
+text_split = "cut5"
+
+[asr]
+# 语音输入：录音需要 sounddevice，转写用 GPT-SoVITS 运行时里的 faster-whisper
+enabled = true
+python = "D:/GPT-SoVITS-v2pro-20250604/GPT-SoVITS-v2pro-20250604/runtime/python.exe"
+model = "D:/GPT-SoVITS-v2pro-20250604/GPT-SoVITS-v2pro-20250604/tools/asr/models/faster-whisper-large-v3-turbo"
+language = "ja"   # 语音输入的默认识别语言：ja / zh
+
+[ui]
+# Live2D 模型入口（相对路径按本文件所在目录解析）
+model = "assets/murasame/Murasame.model3.json"
+width = 380
+height = 760
+always_on_top = true
+bubble_ms = 6000
+# 空闲时偶尔换个表情（高兴/疑惑/撒娇/害羞），几秒后恢复
+idle_actions = true
+# 模型缩放（0.4 - 2.0）；Ctrl+滚轮也能实时调
+scale = 1.0
+# 服装：school / kimono / yukata
+outfit = "school"
